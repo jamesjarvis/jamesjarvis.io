@@ -43,7 +43,8 @@ scripts/build-deploy.sh
 ```
 
 `build-deploy.sh` is host-agnostic and runs identically on the Mac and the Pi. It deploys with
-`bunx` where bun is installed and falls back to `npx` otherwise, which is what the Pi uses. It runs
+`wrangler` where it is installed, which is what the Pi's image does from a lockfile, and otherwise
+fetches one pinned version with `bunx` or `npx`. It runs
 wrangler from `~/.cache/jamesjarvis.io-wrangler` rather than the repo, because bun installs into
 the working directory and would otherwise leave `package.json`, `bun.lock` and `node_modules` in
 the project on every deploy. It hashes the repo
