@@ -159,10 +159,13 @@ run bash scripts/post_build.sh
 
 if [ "$deploy" = true ]; then
   stage="cloudflare deploy"
-  if command -v bunx >/dev/null 2>&1; then
-    runner=(bunx wrangler@4)
+  # The Pi's image has wrangler installed from a lockfile. Anywhere else, fetch one exact version.
+  if command -v wrangler >/dev/null 2>&1; then
+    runner=(wrangler)
+  elif command -v bunx >/dev/null 2>&1; then
+    runner=(bunx wrangler@4.177.0)
   else
-    runner=(npx --yes wrangler@4)
+    runner=(npx --yes wrangler@4.177.0)
   fi
   wrangler_dir="${XDG_CACHE_HOME:-$HOME/.cache}/jamesjarvis.io-wrangler"
   mkdir -p "$wrangler_dir"
